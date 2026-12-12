@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mening rivojlanish yoʻlim</title>
+<meta name="claude:search" content="Shaxsiy sayt: dasturlashni (HTML, CSS, JavaScript) oʻrganish yoʻlidagi rivojlanish. Hisoblagich, oylar boʻyicha koʻnikmalar grafigi, vaqt chizigʻi va maqsadlar roʻyxati bor. Portfolio yoki shaxsiy blogga oʻxshaydi, sovuq koʻk-yashil ranglarda.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#eef2f6; --card:#ffffff; --ink:#16233a; --mute:#56657d; --line:#d3dce8;
+  --accent:#2f5bea; --accent-ink:#ffffff; --mint:#16845f; --soft:#e2e9f7;
+  --head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Figtree","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1727; --card:#17223a; --ink:#e8eefb; --mute:#9aaac6; --line:#2b3a58;
+    --accent:#7d9bff; --accent-ink:#0f1727; --mint:#4fd1a1; --soft:#1f2d4d; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1727; --card:#17223a; --ink:#e8eefb; --mute:#9aaac6; --line:#2b3a58;
+  --accent:#7d9bff; --accent-ink:#0f1727; --mint:#4fd1a1; --soft:#1f2d4d; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+header.top b{font:700 18px var(--head)}
+nav{display:flex;gap:18px;align-items:center;font-size:15px}
+nav a{text-decoration:none;color:var(--mute)}
+nav a:hover{color:var(--ink)}
+.theme{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font:500 14px var(--body);cursor:pointer}
+.hero{padding:56px 0 40px}
+.hero h1{font:800 clamp(38px,8vw,72px)/1.02 var(--head);margin:0 0 18px;letter-spacing:-.02em}
+.hero p{max-width:560px;color:var(--mute);margin:0 0 28px;font-size:19px}
+.counter{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-end}
+.counter .n{font:800 clamp(56px,14vw,112px)/.9 var(--head);color:var(--accent);letter-spacing:-.03em}
+.counter .l{color:var(--mute);max-width:200px;font-size:15px;padding-bottom:8px}
+section{padding:44px 0;border-top:1px solid var(--line)}
+h2{font:700 clamp(26px,5vw,36px)/1.15 var(--head);margin:0 0 8px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 24px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 16px;font:600 16px var(--body);cursor:pointer;text-align:left}
+.tab small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tab[aria-selected="true"] small{color:inherit;opacity:.85}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;overflow-x:auto}
+.chart svg{display:block;width:100%;min-width:480px;height:auto}
+.grid{stroke:var(--line);stroke-width:1}
+.axis{fill:var(--mute);font:12px var(--body)}
+.line{fill:none;stroke:var(--accent);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.dot{fill:var(--card);stroke:var(--accent);stroke-width:3}
+.area{fill:var(--accent);opacity:.1}
+.note{margin:14px 2px 0;color:var(--mute);font-size:15px;min-height:1.6em}
+ol.time{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid var(--accent)}
+ol.time li{position:relative;padding:0 0 26px 18px}
+ol.time li::before{content:"";position:absolute;left:-30px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+ol.time time{font:600 14px var(--body);color:var(--accent)}
+ol.time h3{font:700 20px var(--head);margin:2px 0 4px}
+ol.time p{margin:0;color:var(--mute)}
+.goals{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.goals label{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer}
+.goals input{width:20px;height:20px;accent-color:var(--mint);flex:none}
+.goals input:checked + span{text-decoration:line-through;color:var(--mute)}
+.bar{height:10px;background:var(--soft);border-radius:999px;margin:18px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--mint);border-radius:999px;transition:width .4s}
+.stat{color:var(--mute);font-size:15px}
+.contact a{display:inline-block;margin:0 10px 10px 0;padding:12px 20px;border-radius:12px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:600}
+.contact a.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+footer{padding:28px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media (max-width:560px){nav a{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <b id="logo">Ismingiz</b>
+    <nav>
+      <a href="#grafik">Grafik</a><a href="#yol">Yoʻl</a><a href="#maqsad">Maqsadlar</a><a href="#aloqa">Aloqa</a>
+      <button class="theme" id="theme" type="button" aria-label="Rangli rejimni almashtirish">Tun / Kun</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1 id="title">Men dasturlashni oʻrganyapman.</h1>
+      <p id="lead">HTML, CSS va JavaScript yoʻlidagi har bir qadamimni shu yerda yozib boraman: nimani oʻrgandim, nima qiyin boʻldi, keyingi maqsad nima.</p>
+      <div class="counter">
+        <div class="n" id="days">0</div>
+        <div class="l">kundan beri har kuni oldinga harakat qilyapman</div>
+      </div>
+    </div>
+
+    <section id="grafik">
+      <h2>Koʻnikmalarim qanday oʻsdi</h2>
+      <p class="sub">Tugmani bosing va oylar boʻyicha darajamni koʻring (oʻzimga qoʻygan baho, 100 dan).</p>
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="chart"><svg id="svg" viewBox="0 0 640 280" role="img" aria-label="Koʻnikma darajasi grafigi"></svg></div>
+      <p class="note" id="note"></p>
+    </section>
+
+    <section id="yol">
+      <h2>Yoʻlim bosqichlari</h2>
+      <p class="sub">Eng muhim voqealar, birinchi qatordan boshlab.</p>
+      <ol class="time" id="time"></ol>
+    </section>
+
+    <section id="maqsad">
+      <h2>Keyingi maqsadlarim</h2>
+      <p class="sub">Bajarilganini belgilang, chiziq oʻzi toʻladi.</p>
+      <ul class="goals" id="goals"></ul>
+      <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+      <div class="stat" id="stat"></div>
+    </section>
+
+    <section id="aloqa" class="contact">
+      <h2>Bogʻlanish</h2>
+      <p class="sub">Fikr, maslahat yoki birga loyiha qilish uchun yozing.</p>
+      <a href="https://t.me/" id="tg">Telegramda yozish</a>
+      <a class="alt" href="mailto:" id="mail">Email yuborish</a>
+    </section>
+  </main>
+
+  <footer>Bu sahifani oʻzingizga moslash uchun kodning boshidagi DATA obyektini tahrirlang.</footer>
+</div>
+
+<script>
+/* O‘zingizga moslang: faqat shu obyektni o‘zgartirish kifoya */
+const DATA = {
+  name: "Ismingiz",
+  startDate: "2026-01-01",
+  title: "Men dasturlashni oʻrganyapman.",
+  months: ["Yan","Fev","Mar","Apr","May","Iyn","Iyl","Avg"],
+  skills: [
+    { name:"HTML", levels:[10,25,40,55,65,72,78,82], note:"Teglar, formalar va semantik tuzilmani yaxshi bilaman." },
+    { name:"CSS", levels:[5,15,25,38,50,58,66,72], note:"Flex va Grid bilan maket yigʻaman, animatsiyalarni oʻrganyapman." },
+    { name:"JavaScript", levels:[0,5,12,22,33,42,52,60], note:"Hodisalar, massivlar va DOM bilan ishlayman, keyingi qadam: API." }
+  ],
+  timeline: [
+    { date:"Yanvar", title:"Birinchi sahifam", text:"Oddiy HTML sahifa yozdim va brauzerda ochib koʻrdim." },
+    { date:"Mart", title:"CSS bilan tanishuv", text:"Ranglar, shriftlar va joylashtirishni oʻrgandim." },
+    { date:"May", title:"Birinchi kichik loyiha", text:"Hisoblagich va vazifalar roʻyxatini yozdim." },
+    { date:"Avgust", title:"Shaxsiy sayt", text:"Oʻzim haqimda sayt yaratdim va uni ulashdim." }
+  ],
+  goals: [
+    "JavaScript’da API bilan ishlashni oʻrganish",
+    "Kamida 3 ta toʻliq loyiha yigʻish",
+    "GitHub’da profilimni toʻldirish",
+    "Birinchi buyurtma yoki amaliyot topish"
+  ],
+  telegram: "https://t.me/",
+  email: "mailto:"
+};
+
+const $ = id => document.getElementById(id);
+$("logo").textContent = DATA.name;
+$("title").textContent = DATA.title;
+$("tg").href = DATA.telegram;
+$("mail").href = DATA.email;
+
+/* Kun hisoblagichi */
+const days = Math.max(0, Math.floor((Date.now() - new Date(DATA.startDate)) / 864e5));
+$("days").textContent = days;
+
+/* Grafik */
+const W = 640, H = 280, P = {l:40, r:20, t:20, b:36};
+let current = 0;
+function ns(tag, attrs){ const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; }
+function draw(i){
+  current = i;
+  const s = DATA.skills[i], svg = $("svg"); svg.innerHTML = "";
+  const iw = W - P.l - P.r, ih = H - P.t - P.b, n = s.levels.length;
+  const x = k => P.l + (iw * k) / (n - 1), y = v => P.t + ih - (ih * v) / 100;
+  [0,25,50,75,100].forEach(v => {
+    svg.appendChild(ns("line", {class:"grid", x1:P.l, x2:W-P.r, y1:y(v), y2:y(v)}));
+    const t = ns("text", {class:"axis", x:P.l-8, y:y(v)+4, "text-anchor":"end"}); t.textContent = v; svg.appendChild(t);
+  });
+  DATA.months.slice(0, n).forEach((m, k) => {
+    const t = ns("text", {class:"axis", x:x(k), y:H-12, "text-anchor":"middle"}); t.textContent = m; svg.appendChild(t);
+  });
+  const pts = s.levels.map((v, k) => x(k) + "," + y(v)).join(" ");
+  svg.appendChild(ns("polygon", {class:"area", points: pts + " " + x(n-1) + "," + y(0) + " " + x(0) + "," + y(0)}));
+  const line = ns("polyline", {class:"line", points: pts}); svg.appendChild(line);
+  const len = line.getTotalLength ? line.getTotalLength() : 0;
+  if (len && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+    line.style.strokeDasharray = len; line.style.strokeDashoffset = len;
+    line.getBoundingClientRect();
+    line.style.transition = "stroke-dashoffset .8s ease"; line.style.strokeDashoffset = 0;
+  }
+  s.levels.forEach((v, k) => svg.appendChild(ns("circle", {class:"dot", cx:x(k), cy:y(v), r:5})));
+  $("note").textContent = s.name + ": hozir " + s.levels[n-1] + "/100. " + s.note;
+  [...$("tabs").children].forEach((b, k) => b.setAttribute("aria-selected", k === i));
+}
+DATA.skills.forEach((s, i) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "tab"; b.setAttribute("role", "tab");
+  b.innerHTML = s.name + "<small>" + s.levels[s.levels.length-1] + " / 100</small>";
+  b.onclick = () => draw(i);
+  $("tabs").appendChild(b);
+});
+draw(0);
+
+/* Vaqt chizigʻi */
+DATA.timeline.forEach(t => {
+  const li = document.createElement("li");
+  li.innerHTML = "<time></time><h3></h3><p></p>";
+  li.children[0].textContent = t.date; li.children[1].textContent = t.title; li.children[2].textContent = t.text;
+  $("time").appendChild(li);
+});
+
+/* Maqsadlar */
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem("goals") || "[]"); } catch(e) {}
+function update(){
+  const boxes = [...document.querySelectorAll(".goals input")];
+  const done = boxes.filter(b => b.checked).length;
+  $("fill").style.width = (done / boxes.length * 100) + "%";
+  $("stat").textContent = done + " / " + boxes.length + " maqsad bajarildi";
+  try { localStorage.setItem("goals", JSON.stringify(boxes.map(b => b.checked))); } catch(e) {}
+}
+DATA.goals.forEach((g, i) => {
+  const li = document.createElement("li");
+  li.innerHTML = '<label><input type="checkbox"><span></span></label>';
+  li.querySelector("span").textContent = g;
+  const cb = li.querySelector("input"); cb.checked = !!saved[i]; cb.onchange = update;
+  $("goals").appendChild(li);
+});
+update();
+
+/* Rangli rejim */
+$("theme").onclick = () => {
+  const r = document.documentElement;
+  const dark = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  r.dataset.theme = dark ? "light" : "dark";
+};
+</script>
+</body>
+</html>
